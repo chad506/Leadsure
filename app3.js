@@ -12,7 +12,7 @@ const REFRESH_INTERVAL = 120000; // 2 minutes (51 symbols @ 1.1s = ~56s per cycl
 // ---- FUND CONSTANTS ----
 const CASH = 140000.00; // From Google Sheet cell B2
 const SPY_INCEPTION_PRICE = 680.28; // SPY close on Mar 3, 2026 (day before fund inception Mar 4)
-let spyCurrentPrice = 739.27; // Updated live via Finnhub
+let spyCurrentPrice = 739.18; // Updated live via Finnhub
 const MAGS_INCEPTION_PRICE = 61.29; // MAGS (Mag 7 ETF) close on Mar 3, 2026
 let magsCurrentPrice = 67.06; // Updated live via Finnhub
 
