@@ -275,7 +275,7 @@ async function fetchLivePrices() {
     renderAll(computedPositions);
 
     // Phase 1b: Fetch fund positions one at a time with rate limiting
-    const positionSymbols = POSITIONS.map(p => p.symbol);
+    const positionSymbols = POSITIONS.filter(p => !p.noQuote).map(p => p.symbol); // options carry baked prices
     const uniquePositions = [...new Set(positionSymbols)].filter(s => s !== 'SPY' && s !== 'MAGS');
     const livePriceMap = await fetchSymbolBatches(uniquePositions);
 

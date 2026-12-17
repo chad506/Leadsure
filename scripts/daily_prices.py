@@ -98,7 +98,9 @@ def main():
     key = api_key(fund)
 
     pa, pb = positions_block(fund)
-    pos_syms = re.findall(r'"symbol": "([^"]+)"', fund[pa:pb])
+    pos_syms = [m.group(1) for line in fund[pa:pb].split('\n')
+                if '"noQuote": true' not in line
+                for m in [re.search(r'"symbol": "([^"]+)"', line)] if m]  # options: no Finnhub quote
     pick_syms = re.findall(r"symbol: '([^']+)'", picks)
     symbols = ['SPY', 'MAGS'] + sorted(set(pos_syms + pick_syms) - {'SPY', 'MAGS'})
     print(f'{len(pos_syms)} positions, {len(pick_syms)} picks, {len(symbols)} unique symbols')
