@@ -6,11 +6,11 @@
 const SHARED_FINNHUB_KEY = 'd6kqa11r01qmopd1net0d6kqa11r01qmopd1netg';
 
 // Bump DATA_VERSION whenever positions, costs, or prices change — invalidates all localStorage caches
-const DATA_VERSION = '2026-12-17-2';
+const DATA_VERSION = '2026-12-18-1';
 
 // Date when price/prevClose were last set (YYYY-MM-DD in US/Pacific)
 // On a new trading day, pages auto-reset price = prevClose so Today P&L starts at $0
-const PRICES_AS_OF = '2026-12-17';
+const PRICES_AS_OF = '2026-12-18';
 
 // Realized P&L from closed positions (CHGG: -$449.07, RIOT: -$1,189.30, U: -$1,336.68, HPP: -$3,496.09, MDB: -$1,234.20, BXP: -$968.24, GPN: -$863.85, AXTI: -$734.82, SPG: -$774.07, DUOL: -$782.97, PL: -$1,712.79, KEEL: -$2,141.57, ACN: -$1,954.75, WOLF: -$1,736.83, GLOB: -$1,380.86, WIX: -$3,709.56, FLEX: -$1,002.41, ON: -$1,382.23, WPP: -$2,817.22, WDAY: -$1,816.46, TASK: -$1,039.00, CWK: -$729.88, NOW: -$630.53, ADBE: -$599.03, FN: -$769.44, GLW: -$457.82, AMKR: -$638.93, IREN: -$748.51, CNXC: -$634.64, CRM: -$981.26, APLD: -$751.55, AMSC: -$440.22, REMX: -$901.62, ARM: +$3,779.27, AAOI: -$661.01, CIEN: -$785.92, ONTO: -$37.72, VRT: -$71.00, WULF: -$179.30, CORZ: +$44.71; Oct 2–Dec 15 closes per Schwab realized G/L incl. ANT call trims: +5,899.50)
 const SHARED_REALIZED_PNL = -32817.87;
@@ -123,24 +123,24 @@ const ADDON_POSITIONS = [
 
 // Active positions — THE source of truth (20 positions; aligned to Schwab …991 on Dec 17 2026)
 const POSITIONS = [
-  {"symbol": "BE", "name": "Bloom Energy Corp", "sector": "Energy", "industry": "Electrical Equipment & Parts", "marketCap": 78138107600, "direction": "Long", "qty": 46, "price": 212.21, "costBasis": 198.6, "prevClose": 192.02},
-  {"symbol": "CBRE", "name": "CBRE Group Inc", "sector": "Real Estate", "industry": "Real Estate Services", "marketCap": 37864869360, "direction": "Short", "qty": 35, "price": 134.5, "costBasis": 141.82, "prevClose": 131.24},
-  {"symbol": "FVRR", "name": "Fiverr International", "sector": "Technology", "industry": "Internet Content & Information", "marketCap": 306479941, "direction": "Short", "qty": 463, "price": 6.89, "costBasis": 10.82, "prevClose": 6.79},
-  {"symbol": "LITE", "name": "Lumentum Holdings", "sector": "Technology", "industry": "Communication Equipment", "marketCap": 79888164853, "direction": "Long", "qty": 8, "price": 699.42, "costBasis": 652.68, "prevClose": 630.44},
-  {"symbol": "MU", "name": "Micron Technology", "sector": "Technology", "industry": "Semiconductors", "marketCap": 1191780771655, "direction": "Long", "qty": 15, "price": 859.81, "costBasis": 1140.34, "prevClose": 801.79},
-  {"symbol": "TSM", "name": "Taiwan Semiconductor", "sector": "Technology", "industry": "Semiconductors", "marketCap": 1694640111089, "direction": "Long", "qty": 15, "price": 357.07, "costBasis": 412.37, "prevClose": 333.4},
-  {"symbol": "MRVL", "name": "Marvell Technology", "sector": "Technology", "industry": "Semiconductors", "marketCap": 222171388114, "direction": "Long", "qty": 94, "price": 176.685, "costBasis": 142.01, "prevClose": 159.15},
-  {"symbol": "Z", "name": "Zillow Group Inc", "sector": "Technology", "industry": "Internet Content & Information", "marketCap": 7729430000, "direction": "Short", "qty": 113, "price": 27.225, "costBasis": 44.4, "prevClose": 27.14},
-  {"symbol": "NBIS", "name": "Nebius Group", "sector": "Technology", "industry": "Internet Content & Information", "marketCap": 63508100770, "direction": "Long", "qty": 50, "price": 102.34, "costBasis": 245.74, "prevClose": 93.4},
-  {"symbol": "BMBL", "name": "Bumble Inc", "sector": "Technology", "industry": "Software - Application", "marketCap": 337825724, "direction": "Short", "qty": 1429, "price": 6.01, "costBasis": 3.5, "prevClose": 6.01},
-  {"symbol": "AEHR", "name": "Aehr Test Systems", "sector": "Technology", "industry": "Semiconductor Equipment", "marketCap": 3232641833, "direction": "Long", "qty": 150, "price": 55.01, "costBasis": 69.36, "prevClose": 48.63},
-  {"symbol": "TTD", "name": "The Trade Desk Inc", "sector": "Technology", "industry": "Advertising Technology", "marketCap": 5756037229, "direction": "Short", "qty": 242, "price": 14.67, "costBasis": 20.64, "prevClose": 14.31},
-  {"symbol": "DELL", "name": "Dell Technologies", "sector": "Technology", "industry": "Computer Hardware", "marketCap": 345805852375, "direction": "Long", "qty": 30, "price": 349.76, "costBasis": 475.25, "prevClose": 322.7},
-  {"symbol": "INTC", "name": "Intel Corp", "sector": "Technology", "industry": "Semiconductors", "marketCap": 611655263788, "direction": "Long", "qty": 78, "price": 58.59, "costBasis": 64.47, "prevClose": 53.65},
-  {"symbol": "SNDK", "name": "SanDisk Corp", "sector": "Technology", "industry": "Data Storage", "marketCap": 250525855121, "direction": "Long", "qty": 72, "price": 96.55, "costBasis": 216.21, "prevClose": 92.01},
-  {"symbol": "ALAB", "name": "Astera Labs Inc", "sector": "Technology", "industry": "Semiconductors", "marketCap": 60471703084, "direction": "Long", "qty": 35, "price": 237.81, "costBasis": 268.61, "prevClose": 207.41},
-  {"symbol": "AMD", "name": "Advanced Micro Devices Inc", "sector": "Technology", "industry": "Semiconductors", "marketCap": 988643177619, "direction": "Long", "qty": 30, "price": 507.18, "costBasis": 448.67, "prevClose": 454.45},
-  {"symbol": "SPCX", "name": "SpaceX (Space Exploration Technologies)", "sector": "Industrials", "industry": "Space Launch & Satellite Internet", "marketCap": 1993657834927, "direction": "Long", "qty": 150, "price": 152.41, "costBasis": 147.77, "prevClose": 147.21, "entryDate": "2026-09-04"},
-  {"symbol": "ANT", "name": "Anthropic PBC", "sector": "Technology", "industry": "AI Models", "marketCap": 1800000000000, "direction": "Long", "qty": 200, "price": 137.5, "costBasis": 108.31, "prevClose": 131.4},
+  {"symbol": "BE", "name": "Bloom Energy Corp", "sector": "Energy", "industry": "Electrical Equipment & Parts", "marketCap": 78138107600, "direction": "Long", "qty": 46, "price": 212.87, "costBasis": 198.6, "prevClose": 212.21},
+  {"symbol": "CBRE", "name": "CBRE Group Inc", "sector": "Real Estate", "industry": "Real Estate Services", "marketCap": 37864869360, "direction": "Short", "qty": 35, "price": 134.67, "costBasis": 141.82, "prevClose": 134.5},
+  {"symbol": "FVRR", "name": "Fiverr International", "sector": "Technology", "industry": "Internet Content & Information", "marketCap": 306479941, "direction": "Short", "qty": 463, "price": 6.91, "costBasis": 10.82, "prevClose": 6.89},
+  {"symbol": "LITE", "name": "Lumentum Holdings", "sector": "Technology", "industry": "Communication Equipment", "marketCap": 79888164853, "direction": "Long", "qty": 8, "price": 691.19, "costBasis": 652.68, "prevClose": 699.42},
+  {"symbol": "MU", "name": "Micron Technology", "sector": "Technology", "industry": "Semiconductors", "marketCap": 1191780771655, "direction": "Long", "qty": 15, "price": 806.37, "costBasis": 1140.34, "prevClose": 859.81},
+  {"symbol": "TSM", "name": "Taiwan Semiconductor", "sector": "Technology", "industry": "Semiconductors", "marketCap": 1694640111089, "direction": "Long", "qty": 15, "price": 355.06, "costBasis": 412.37, "prevClose": 357.07},
+  {"symbol": "MRVL", "name": "Marvell Technology", "sector": "Technology", "industry": "Semiconductors", "marketCap": 222171388114, "direction": "Long", "qty": 94, "price": 175.2, "costBasis": 142.01, "prevClose": 176.685},
+  {"symbol": "Z", "name": "Zillow Group Inc", "sector": "Technology", "industry": "Internet Content & Information", "marketCap": 7729430000, "direction": "Short", "qty": 113, "price": 26.95, "costBasis": 44.4, "prevClose": 27.225},
+  {"symbol": "NBIS", "name": "Nebius Group", "sector": "Technology", "industry": "Internet Content & Information", "marketCap": 63508100770, "direction": "Long", "qty": 50, "price": 106.17, "costBasis": 245.74, "prevClose": 102.34},
+  {"symbol": "BMBL", "name": "Bumble Inc", "sector": "Technology", "industry": "Software - Application", "marketCap": 337825724, "direction": "Short", "qty": 1429, "price": 6.03, "costBasis": 3.5, "prevClose": 6.01},
+  {"symbol": "AEHR", "name": "Aehr Test Systems", "sector": "Technology", "industry": "Semiconductor Equipment", "marketCap": 3232641833, "direction": "Long", "qty": 150, "price": 57.04, "costBasis": 69.36, "prevClose": 55.01},
+  {"symbol": "TTD", "name": "The Trade Desk Inc", "sector": "Technology", "industry": "Advertising Technology", "marketCap": 5756037229, "direction": "Short", "qty": 242, "price": 15.5, "costBasis": 20.64, "prevClose": 14.67},
+  {"symbol": "DELL", "name": "Dell Technologies", "sector": "Technology", "industry": "Computer Hardware", "marketCap": 345805852375, "direction": "Long", "qty": 30, "price": 354.25, "costBasis": 475.25, "prevClose": 349.76},
+  {"symbol": "INTC", "name": "Intel Corp", "sector": "Technology", "industry": "Semiconductors", "marketCap": 611655263788, "direction": "Long", "qty": 78, "price": 58.8, "costBasis": 64.47, "prevClose": 58.59},
+  {"symbol": "SNDK", "name": "SanDisk Corp", "sector": "Technology", "industry": "Data Storage", "marketCap": 250525855121, "direction": "Long", "qty": 72, "price": 92.32, "costBasis": 216.21, "prevClose": 96.55},
+  {"symbol": "ALAB", "name": "Astera Labs Inc", "sector": "Technology", "industry": "Semiconductors", "marketCap": 60471703084, "direction": "Long", "qty": 35, "price": 240.62, "costBasis": 268.61, "prevClose": 237.81},
+  {"symbol": "AMD", "name": "Advanced Micro Devices Inc", "sector": "Technology", "industry": "Semiconductors", "marketCap": 988643177619, "direction": "Long", "qty": 30, "price": 512.84, "costBasis": 448.67, "prevClose": 507.18},
+  {"symbol": "SPCX", "name": "SpaceX (Space Exploration Technologies)", "sector": "Industrials", "industry": "Space Launch & Satellite Internet", "marketCap": 1993657834927, "direction": "Long", "qty": 150, "price": 154, "costBasis": 147.77, "prevClose": 152.41, "entryDate": "2026-09-04"},
+  {"symbol": "ANT", "name": "Anthropic PBC", "sector": "Technology", "industry": "AI Models", "marketCap": 1800000000000, "direction": "Long", "qty": 200, "price": 155.07, "costBasis": 108.31, "prevClose": 137.5},
   {"symbol": "ANT 150C 1/28", "name": "Anthropic $150 Call, Jan 21 2028 (27 contracts, qty in shares)", "sector": "Technology", "industry": "Options \u2014 ANT call", "marketCap": 1800000000000, "direction": "Long", "qty": 2700, "price": 38.7, "costBasis": 22.18, "prevClose": 33.75, "assetType": "option", "underlying": "ANT", "contracts": 27, "multiplier": 100, "noQuote": true},
 ];
