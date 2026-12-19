@@ -6,7 +6,7 @@
 const SHARED_FINNHUB_KEY = 'd6kqa11r01qmopd1net0d6kqa11r01qmopd1netg';
 
 // Bump DATA_VERSION whenever positions, costs, or prices change — invalidates all localStorage caches
-const DATA_VERSION = '2026-12-18-1';
+const DATA_VERSION = '2026-12-18-2';
 
 // Date when price/prevClose were last set (YYYY-MM-DD in US/Pacific)
 // On a new trading day, pages auto-reset price = prevClose so Today P&L starts at $0
@@ -142,5 +142,5 @@ const POSITIONS = [
   {"symbol": "AMD", "name": "Advanced Micro Devices Inc", "sector": "Technology", "industry": "Semiconductors", "marketCap": 988643177619, "direction": "Long", "qty": 30, "price": 512.84, "costBasis": 448.67, "prevClose": 507.18},
   {"symbol": "SPCX", "name": "SpaceX (Space Exploration Technologies)", "sector": "Industrials", "industry": "Space Launch & Satellite Internet", "marketCap": 1993657834927, "direction": "Long", "qty": 150, "price": 154, "costBasis": 147.77, "prevClose": 152.41, "entryDate": "2026-09-04"},
   {"symbol": "ANT", "name": "Anthropic PBC", "sector": "Technology", "industry": "AI Models", "marketCap": 1800000000000, "direction": "Long", "qty": 200, "price": 155.07, "costBasis": 108.31, "prevClose": 137.5},
-  {"symbol": "ANT 150C 1/28", "name": "Anthropic $150 Call, Jan 21 2028 (27 contracts, qty in shares)", "sector": "Technology", "industry": "Options \u2014 ANT call", "marketCap": 1800000000000, "direction": "Long", "qty": 2700, "price": 38.7, "costBasis": 22.18, "prevClose": 33.75, "assetType": "option", "underlying": "ANT", "contracts": 27, "multiplier": 100, "noQuote": true},
+  {"symbol": "ANT 150C 1/28", "name": "Anthropic $150 Call, Jan 21 2028 (27 contracts, qty in shares)", "sector": "Technology", "industry": "Options \u2014 ANT call", "marketCap": 1800000000000, "direction": "Long", "qty": 2700, "price": 49.15, "costBasis": 22.18, "prevClose": 36.72, "assetType": "option", "underlying": "ANT", "contracts": 27, "multiplier": 100, "noQuote": true},
 ];
